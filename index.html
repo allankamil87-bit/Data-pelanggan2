@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Pelanggan</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+        .container { max-width: 400px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        .field { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #25D366; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #128C7E; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Data Pelanggan</h2>
+    <div class="field">
+        <label>Nama:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+    </div>
+    <div class="field">
+        <label>Alamat sesuai KTP:</label>
+        <input type="text" id="alamat" placeholder="Masukkan alamat lengkap">
+    </div>
+    <div class="field">
+        <label>Pekerjaan:</label>
+        <input type="text" id="pekerjaan" placeholder="Masukkan pekerjaan">
+    </div>
+    <div class="field">
+        <label>Email (Gmail):</label>
+        <input type="email" id="email" placeholder="contoh@gmail.com">
+    </div>
+    <div class="field">
+        <label>Sandi:</label>
+        <input type="password" id="sandi" placeholder="Masukkan sandi">
+    </div>
+    
+    <button onclick="kirimWA()">Kirim ke WhatsApp</button>
+</div>
+
+<script>
+    function kirimWA() {
+        const nomorWA = "6285731725583"; // GANTI DENGAN NOMOR WHATSAPP ANDA (Gunakan kode negara 62)
+        
+        const nama = document.getElementById('nama').value;
+        const alamat = document.getElementById('alamat').value;
+        const pekerjaan = document.getElementById('pekerjaan').value;
+        const email = document.getElementById('email').value;
+        const sandi = document.getElementById('sandi').value;
+
+        const pesan = `Halo, berikut data pelanggan saya:%0A%0A` +
+                      `*Nama:* ${nama}%0A` +
+                      `*Alamat:* ${alamat}%0A` +
+                      `*Pekerjaan:* ${pekerjaan}%0A` +
+                      `*Email:* ${email}%0A` +
+                      `*Sandi:* ${sandi}`;
+
+        const url = `https://wa.me/${nomorWA}?text=${pesan}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
